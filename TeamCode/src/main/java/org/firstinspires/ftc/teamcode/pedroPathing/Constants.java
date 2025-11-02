@@ -26,16 +26,13 @@ public class Constants {
         .rightRearMotorDirection(DcMotorSimple.Direction.REVERSE);
 
     public static ThreeWheelConstants localizerConstants = new ThreeWheelConstants()
-        .forwardTicksToInches(.001989436789)
-        .strafeTicksToInches(.001989436789)
-        .turnTicksToInches(.001989436789)
-        .leftPodY(1)
-        .rightPodY(-1)
-        .strafePodX(-2.5)
+        .leftPodY(6)
+        .rightPodY(-6)
+        .strafePodX(0)
         .leftEncoder_HardwareMapName("lf")
         .rightEncoder_HardwareMapName("rr")
         .strafeEncoder_HardwareMapName("rf")
-        .leftEncoderDirection(Encoder.FORWARD)
+        .leftEncoderDirection(Encoder.REVERSE)
         .rightEncoderDirection(Encoder.FORWARD)
         .strafeEncoderDirection(Encoder.FORWARD);
 
