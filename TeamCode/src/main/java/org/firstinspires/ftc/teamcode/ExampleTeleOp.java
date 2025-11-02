@@ -72,6 +72,7 @@ public class ExampleTeleOp extends OpMode {
         //In order to use float mode, add .useBrakeModeInTeleOp(true); to your Drivetrain Constants in Constant.java (for Mecanum)
         //If you don't pass anything in, +it uses the default (false)
         follower.startTeleopDrive();
+        follower.setStartingPose(new Pose(0, 0, Math.toRadians(0)));
     }
 
     @Override
@@ -90,7 +91,7 @@ public class ExampleTeleOp extends OpMode {
                 -gamepad1.left_stick_y,
                 -gamepad1.left_stick_x,
                 -(gamepad1.right_stick_x*turnSpeedMultiplier),
-                true // Robot Centric
+                false // Field Centric
             );
 
                 //This is how it looks with slowMode on
@@ -98,7 +99,7 @@ public class ExampleTeleOp extends OpMode {
                 -gamepad1.left_stick_y * slowModeMultiplier,
                 -gamepad1.left_stick_x * slowModeMultiplier,
                     ((-gamepad1.right_stick_x * slowModeMultiplier)*turnSpeedMultiplier),
-                true // Robot Centric
+                false // Field Centric
             );
         }
         if (RtriggeredPressed && !rlastTriggeredPressed) {
