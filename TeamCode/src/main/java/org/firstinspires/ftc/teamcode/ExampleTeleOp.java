@@ -13,6 +13,7 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
 
 import org.firstinspires.ftc.teamcode.pedroPathing.Constants;
 
@@ -33,10 +34,14 @@ public class ExampleTeleOp extends OpMode {
     DcMotor Launcher;
     DcMotor Output1;
     DcMotor Output2;
+
     boolean rToggle = false;
     boolean rlastTriggeredPressed = false;
     boolean lToggle = false;
     boolean lLastTriggeredPressed = false;
+    DualMotor outputMotors;
+
+
 
 
     @Override
@@ -47,8 +52,12 @@ public class ExampleTeleOp extends OpMode {
         telemetryM = PanelsTelemetry.INSTANCE.getTelemetry();
         Intake = hardwareMap.get(DcMotorEx.class, "Intake");
         Launcher = hardwareMap.get(DcMotor.class, "Launcher");
-        Output1 = hardwareMap.get(DcMotor.class, "Output1");
-        Output2 = hardwareMap.get(DcMotor.class, "Output2");
+        DcMotorEx Output1 = hardwareMap.get(DcMotorEx.class, "Output1");
+        DcMotorEx Output2 = hardwareMap.get(DcMotorEx.class, "Output2");
+        outputMotors = new DualMotor(Output1, Output2);
+        Output2.setDirection(DcMotorSimple.Direction.REVERSE);
+
+
 
         pathChain = () -> follower.pathBuilder() //Lazy Curve Generation
             .addPath(new Path(new BezierLine(follower::getPose, new Pose(45, 98))))
@@ -101,8 +110,7 @@ public class ExampleTeleOp extends OpMode {
         if (LtriggeredPressed && !lLastTriggeredPressed) {
             lToggle = !lToggle;
         }
-        Output1.setPower(lToggle ? -0.75 : 0.0);
-        Output2.setPower(lToggle ? 0.75 : 0.0);
+        outputMotors.setPower(lToggle ? 0.75 : 0.0);
         lLastTriggeredPressed = LtriggeredPressed;
 
         if (gamepad1.left_bumper) {
