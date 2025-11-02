@@ -27,7 +27,8 @@ public class ExampleTeleOp extends OpMode {
     private Supplier<PathChain> pathChain;
     private TelemetryManager telemetryM;
     private boolean slowMode = false;
-    private double slowModeMultiplier = 0.5;
+    final private double slowModeMultiplier = 0.7;
+    final private double turnSpeedMultiplier = 0.5;
     DcMotor Intake;
     DcMotor Launcher;
     DcMotor Output1;
@@ -79,7 +80,7 @@ public class ExampleTeleOp extends OpMode {
             if (!slowMode) follower.setTeleOpDrive(
                 -gamepad1.left_stick_y,
                 -gamepad1.left_stick_x,
-                -gamepad1.right_stick_x,
+                -(gamepad1.right_stick_x*turnSpeedMultiplier),
                 true // Robot Centric
             );
 
@@ -87,7 +88,7 @@ public class ExampleTeleOp extends OpMode {
             else follower.setTeleOpDrive(
                 -gamepad1.left_stick_y * slowModeMultiplier,
                 -gamepad1.left_stick_x * slowModeMultiplier,
-                -gamepad1.right_stick_x * slowModeMultiplier,
+                    ((-gamepad1.right_stick_x * slowModeMultiplier)*turnSpeedMultiplier),
                 true // Robot Centric
             );
         }
