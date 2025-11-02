@@ -27,7 +27,8 @@ public class ExampleTeleOp extends OpMode {
     private Supplier<PathChain> pathChain;
     private TelemetryManager telemetryM;
     private boolean slowMode = false;
-    private double slowModeMultiplier = 0.5;
+    final private double slowModeMultiplier = 0.7;
+    final private double turnSpeedMultiplier = 0.5;
     DcMotor Intake;
     DcMotor Launcher;
     DcMotor Output1;
@@ -36,7 +37,6 @@ public class ExampleTeleOp extends OpMode {
     boolean rlastTriggeredPressed = false;
     boolean lToggle = false;
     boolean lLastTriggeredPressed = false;
-    private double turnSpeedMultiplier = 0.5;
 
 
     @Override
@@ -72,27 +72,25 @@ public class ExampleTeleOp extends OpMode {
         telemetryM.update();
         boolean RtriggeredPressed = gamepad1.right_trigger > 0.5;
         boolean LtriggeredPressed = gamepad1.left_trigger > 0.5;
-        boolean lStickX = gamepad1.left_stick_x > 0.5;
         if (!automatedDrive) {
             //Make the last parameter false for field-centric
             //In case the drivers want to use a "slowMode" you can scale the vectors
 
             //This is the normal version to use in the TeleOp
-            if (!slowMode) {
-                follower.setTeleOpDrive(
-                    -gamepad1.left_stick_y,
-                    -gamepad1.left_stick_x,
-                    -gamepad1.right_stick_x * turnSpeedMultiplier,
-                    true
-                );
-            } else {
-                follower.setTeleOpDrive(
-                    -gamepad1.left_stick_y * slowModeMultiplier,
-                    -gamepad1.left_stick_x * slowModeMultiplier,
-                    -gamepad1.right_stick_x * slowModeMultiplier * turnSpeedMultiplier,
-                    true
-                );
-            }
+            if (!slowMode) follower.setTeleOpDrive(
+                -gamepad1.left_stick_y,
+                -gamepad1.left_stick_x,
+                -(gamepad1.right_stick_x*turnSpeedMultiplier),
+                true // Robot Centric
+            );
+
+                //This is how it looks with slowMode on
+            else follower.setTeleOpDrive(
+                -gamepad1.left_stick_y * slowModeMultiplier,
+                -gamepad1.left_stick_x * slowModeMultiplier,
+                    ((-gamepad1.right_stick_x * slowModeMultiplier)*turnSpeedMultiplier),
+                true // Robot Centric
+            );
         }
         if (RtriggeredPressed && !rlastTriggeredPressed) {
             rToggle = !rToggle;
@@ -103,8 +101,8 @@ public class ExampleTeleOp extends OpMode {
         if (LtriggeredPressed && !lLastTriggeredPressed) {
             lToggle = !lToggle;
         }
-        Output1.setPower(lToggle ? -0.60 : 0.0);
-        Output2.setPower(lToggle ? 0.60 : 0.0);
+        Output1.setPower(lToggle ? -0.75 : 0.0);
+        Output2.setPower(lToggle ? 0.75 : 0.0);
         lLastTriggeredPressed = LtriggeredPressed;
 
         if (gamepad1.left_bumper) {
