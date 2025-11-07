@@ -4,10 +4,14 @@ import com.pedropathing.follower.FollowerConstants;
 import com.pedropathing.ftc.FollowerBuilder;
 import com.pedropathing.ftc.drivetrains.MecanumConstants;
 import com.pedropathing.ftc.localization.Encoder;
+import com.pedropathing.ftc.localization.constants.PinpointConstants;
 import com.pedropathing.ftc.localization.constants.ThreeWheelConstants;
 import com.pedropathing.paths.PathConstraints;
+import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
+
+import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 
 
 public class Constants {
@@ -25,16 +29,14 @@ public class Constants {
         .rightFrontMotorDirection(DcMotorSimple.Direction.REVERSE)
         .rightRearMotorDirection(DcMotorSimple.Direction.REVERSE);
 
-    public static ThreeWheelConstants localizerConstants = new ThreeWheelConstants()
-        .leftPodY(6)
-        .rightPodY(-6)
+    public static PinpointConstants localizerConstants = new PinpointConstants()
+        .forwardPodY(-5)
         .strafePodX(0)
-        .leftEncoder_HardwareMapName("lf")
-        .rightEncoder_HardwareMapName("rr")
-        .strafeEncoder_HardwareMapName("rf")
-        .leftEncoderDirection(Encoder.REVERSE)
-        .rightEncoderDirection(Encoder.FORWARD)
-        .strafeEncoderDirection(Encoder.FORWARD);
+        .distanceUnit(DistanceUnit.INCH)
+        .hardwareMapName("pinpoint")
+        .encoderResolution(GoBildaPinpointDriver.GoBildaOdometryPods.goBILDA_SWINGARM_POD)
+        .forwardEncoderDirection(GoBildaPinpointDriver.EncoderDirection.FORWARD)
+        .strafeEncoderDirection(GoBildaPinpointDriver.EncoderDirection.REVERSED);
 
     public static PathConstraints pathConstraints = new PathConstraints(0.99, 100, 1, 1);
 
@@ -42,7 +44,7 @@ public class Constants {
         return new FollowerBuilder(followerConstants, hardwareMap)
             .pathConstraints(pathConstraints)
             .mecanumDrivetrain(driveConstants)
-            .threeWheelLocalizer(localizerConstants)
+            .pinpointLocalizer(localizerConstants)
             .build();
     }
 }
