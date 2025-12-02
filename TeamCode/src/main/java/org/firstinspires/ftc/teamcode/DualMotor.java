@@ -1,7 +1,14 @@
 package org.firstinspires.ftc.teamcode;
 
 import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
+import com.qualcomm.robotcore.hardware.HardwareMap;
+import com.qualcomm.robotcore.util.ElapsedTime;
+import com.bylazar.configurables.annotations.Configurable;
+
+@Configurable
+
 
 public class DualMotor {
     private DcMotor motor1, motor2;
@@ -25,4 +32,5 @@ public class DualMotor {
 
     // You can add more shared methods if you like later (e.g. stop, setZeroPowerBehavior, etc.)
 }
+
 
