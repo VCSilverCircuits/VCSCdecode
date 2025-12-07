@@ -1,21 +1,23 @@
 package org.firstinspires.ftc.teamcode;
 
+import com.bylazar.configurables.annotations.Configurable;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.geometry.BezierCurve;
 import com.pedropathing.geometry.BezierLine;
 import com.pedropathing.geometry.Pose;
 import com.pedropathing.paths.PathChain;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.pedropathing.util.Timer;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 
 import org.firstinspires.ftc.teamcode.pedroPathing.Constants;
-
-import java.nio.file.Paths;
-@Autonomous(name = "Blue Auto")
-public class BlueAuto extends OpMode {
+@Disabled
+@Configurable
+@Autonomous(name = "DONT")
+public class DONT extends OpMode {
     private Follower follower;
     private Timer actionTimer, opmodeTimer;
     private int pathState = 0;
@@ -114,10 +116,18 @@ public class BlueAuto extends OpMode {
         double dy = goalY - pose.getY();
         double distance = Math.hypot(dx, dy);
 
+
         // Scale distance → flywheel velocity
         double targetRPM = scale(distance, minDistance, maxDistance, minVelocity, maxVelocity);
         flywheel.setTargetVelocity(targetRPM);
         flywheel.update(); // single update per loop
+        telemetry.addData("path state", pathState);
+        telemetry.addData("x", pose.getX());
+        telemetry.addData("y", pose.getY());
+        telemetry.addData("heading", Math.toDegrees(pose.getHeading()));
+        telemetry.addData("flywheel target RPM", targetRPM);
+        telemetry.addData("flywheel actual RPM", flywheel.getVelocity());
+        telemetry.update();
 
         // Path-following state machine
         switch (pathState) {
@@ -226,12 +236,6 @@ public class BlueAuto extends OpMode {
         }
 
         // Telemetry
-        telemetry.addData("path state", pathState);
-        telemetry.addData("x", pose.getX());
-        telemetry.addData("y", pose.getY());
-        telemetry.addData("heading", Math.toDegrees(pose.getHeading()));
-        telemetry.addData("flywheel target RPM", targetRPM);
-        telemetry.addData("flywheel actual RPM", flywheel.getVelocity());
-        telemetry.update();
+
     }
 }

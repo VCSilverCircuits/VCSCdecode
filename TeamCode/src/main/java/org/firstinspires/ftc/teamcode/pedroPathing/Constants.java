@@ -14,8 +14,8 @@ import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 
 public class Constants {
     public static FollowerConstants followerConstants = new FollowerConstants()
-        .forwardZeroPowerAcceleration(-4170.739)
-        .lateralZeroPowerAcceleration(-92)
+        .forwardZeroPowerAcceleration(-40.555)
+        .lateralZeroPowerAcceleration(-90.689)
         .mass(20);
 
     public static MecanumConstants driveConstants = new MecanumConstants()
@@ -28,8 +28,8 @@ public class Constants {
         .leftRearMotorDirection(DcMotorSimple.Direction.FORWARD)
         .rightFrontMotorDirection(DcMotorSimple.Direction.REVERSE)
         .rightRearMotorDirection(DcMotorSimple.Direction.REVERSE)
-        .xVelocity(67.302)
-        .yVelocity(51.442);
+        .xVelocity(70.2718)
+        .yVelocity(55.6457);
 
     public static PinpointConstants localizerConstants = new PinpointConstants()
         .forwardPodY(-5)
@@ -37,7 +37,7 @@ public class Constants {
         .distanceUnit(DistanceUnit.INCH)
         .hardwareMapName("pinpoint")
         .encoderResolution(GoBildaPinpointDriver.GoBildaOdometryPods.goBILDA_SWINGARM_POD)
-        .forwardEncoderDirection(GoBildaPinpointDriver.EncoderDirection.REVERSED)
+        .forwardEncoderDirection(GoBildaPinpointDriver.EncoderDirection.FORWARD)
         .strafeEncoderDirection(GoBildaPinpointDriver.EncoderDirection.FORWARD);
 
     public static PathConstraints pathConstraints = new PathConstraints(0.99, 100, 1, 1);

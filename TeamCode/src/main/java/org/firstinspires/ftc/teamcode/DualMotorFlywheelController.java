@@ -22,11 +22,11 @@ public class DualMotorFlywheelController {
     private ElapsedTime timer = new ElapsedTime();
 
     public DualMotorFlywheelController(HardwareMap hardwareMap,
-                                       String output10,
-                                       String output20) {
+                                       String flywheel1,
+                                       String flywheel2) {
 
-        output1 = hardwareMap.get(DcMotorEx.class, output10);
-        output2 = hardwareMap.get(DcMotorEx.class, output20);
+        output1 = hardwareMap.get(DcMotorEx.class, flywheel1);
+        output2 = hardwareMap.get(DcMotorEx.class, flywheel2);
 
         output1.setMode(DcMotorEx.RunMode.RUN_WITHOUT_ENCODER);
         output2.setMode(DcMotorEx.RunMode.RUN_WITHOUT_ENCODER);
@@ -37,9 +37,6 @@ public class DualMotorFlywheelController {
         timer.reset();
     }
 
-    public DualMotorFlywheelController(DcMotorEx flywheel1, DcMotorEx flywheel2) {
-
-    }
 
     public void setPIDF(double kP, double kI, double kD, double kF) {
         this.kP = kP;
@@ -60,7 +57,7 @@ public class DualMotorFlywheelController {
         double currentVelocity = getVelocity();
         double error = targetVelocity - currentVelocity;
 
-        double dt = timer.seconds();
+        double dt = 0.2;
         timer.reset();
 
         integralSum += error * dt;
