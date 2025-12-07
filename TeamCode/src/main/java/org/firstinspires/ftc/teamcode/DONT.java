@@ -12,14 +12,14 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.pedropathing.util.Timer;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
-
 import org.firstinspires.ftc.teamcode.pedroPathing.Constants;
+// this thing is going to explode if you run it
 @Disabled
 @Configurable
 @Autonomous(name = "DONT")
 public class DONT extends OpMode {
     private Follower follower;
-    private Timer actionTimer, opmodeTimer;
+    private Timer actionTimer;
     private int pathState = 0;
     private boolean pathStarted = false; // Tracks if path has been started
 
@@ -92,7 +92,7 @@ public class DONT extends OpMode {
     @Override
     public void init() {
         actionTimer = new Timer();
-        opmodeTimer = new Timer();
+        Timer opmodeTimer = new Timer();
         opmodeTimer.resetTimer();
 
         Intake = hardwareMap.get(DcMotorEx.class, "Intake");
