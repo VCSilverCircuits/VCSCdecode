@@ -93,6 +93,8 @@ public class OutreachTeleOp extends OpMode {
     @Override
     public void start() {
         follower.startTeleopDrive();
+        flywheel.setPower(0.6);
+
     }
 
     // ---------------------------- SCALING FUNCTION ----------------------------
@@ -101,18 +103,18 @@ public class OutreachTeleOp extends OpMode {
         follower.update();
         telemetryM.update();
 
-        // ---------------- INTake toggle (Right Trigger) ----------------
+        // ---------------- INtake toggle (Right Trigger) ----------------
         boolean rtPressed = gamepad2.right_trigger > 0.5;
         if (rtPressed && !lastRightTriggerPressed) intakeToggle = !intakeToggle;
         lastRightTriggerPressed = rtPressed;
         Intake.setPower(intakeToggle ? -1 : 0);
 
         // ---------------- FLYwheel toggle (Left Trigger) ----------------
-        LtriggeredPressed = gamepad2.left_trigger > 0.5;
+        LtriggeredPressed =  gamepad2.left_trigger > 0.5;
         if (LtriggeredPressed && !lLastTriggeredPressed) {
             lToggle = !lToggle;
         }
-        flywheel.setPower(lToggle ? 0.: 0.0);
+        flywheel.setPower(lToggle ? 0.6: 0.0);
         lLastTriggeredPressed = LtriggeredPressed;
 
         // ---------------- Manual Launcher ----------------
