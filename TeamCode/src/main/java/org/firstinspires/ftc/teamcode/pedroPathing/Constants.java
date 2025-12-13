@@ -14,9 +14,9 @@ import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 
 public class Constants {
     public static FollowerConstants followerConstants = new FollowerConstants()
-        .forwardZeroPowerAcceleration(-40.555)
-        .lateralZeroPowerAcceleration(-90.689)
-        .mass(20);
+        //.forwardZeroPowerAcceleration(-40.555)
+        //.lateralZeroPowerAcceleration(-90.689)
+        .mass(10);
 
     public static MecanumConstants driveConstants = new MecanumConstants()
         .maxPower(1)
@@ -28,8 +28,8 @@ public class Constants {
         .leftRearMotorDirection(DcMotorSimple.Direction.FORWARD)
         .rightFrontMotorDirection(DcMotorSimple.Direction.REVERSE)
         .rightRearMotorDirection(DcMotorSimple.Direction.REVERSE)
-        .xVelocity(70.2718)
-        .yVelocity(55.6457);
+        .yVelocity(57.94796/2)
+        .xVelocity(76.60914/2);
 
     public static PinpointConstants localizerConstants = new PinpointConstants()
         .forwardPodY(-5)

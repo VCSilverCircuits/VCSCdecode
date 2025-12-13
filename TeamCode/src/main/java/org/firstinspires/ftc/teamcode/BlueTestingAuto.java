@@ -77,7 +77,7 @@ public class BlueTestingAuto extends OpMode {
         } else {
             outputMotors.setPower(0);
         }
-
+        panelsTelemetry.debug("Path State", pathState);
         telemetry.addData("Flywheel Power", 0.65);
         telemetry.addData("Path State", pathState);
         telemetry.update();
@@ -95,7 +95,7 @@ public class BlueTestingAuto extends OpMode {
                     new Pose(21.757, 124.037),
                     new Pose(43.738, 102.505)
                 ))
-                .setLinearHeadingInterpolation(Math.toRadians(142), Math.toRadians(142))
+                .setConstantHeadingInterpolation(Math.toRadians(142))
                 .build();
         }
     }
