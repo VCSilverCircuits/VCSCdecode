@@ -101,8 +101,8 @@ public class ExampleTeleOp extends OpMode {
         if (LtriggeredPressed && !lLastTriggeredPressed) {
             lToggle = !lToggle;
         }
-        Output1.setPower(lToggle ? -0.75 : 0.0);
-        Output2.setPower(lToggle ? 0.75 : 0.0);
+        Output1.setPower(lToggle ? -1 : 0.0);
+        Output2.setPower(lToggle ? 1 : 0.0);
         lLastTriggeredPressed = LtriggeredPressed;
 
         if (gamepad1.left_bumper) {
